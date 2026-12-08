@@ -95,6 +95,13 @@ export function pageResources(
         script: contentIndexScript,
       },
       ...resolvedJs,
+      {
+        src: joinSegments(baseDir, "static/studio.js"),
+        loadTime: "afterDOMReady",
+        moduleType: "module",
+        contentType: "external",
+        spaPreserve: true,
+      },
     ],
     additionalHead: staticResources.additionalHead,
   }
@@ -344,7 +351,7 @@ export function renderPage(
       ? ""
       : new URL(`https://${cfg.baseUrl}`).pathname.replace(/\/$/, "")
   const doc = (
-    <html lang={lang} dir={direction}>
+    <html lang={lang} dir={direction} data-type="software" data-radius="soft">
       <Head {...componentData} />
       <body data-slug={slug} data-basepath={basePath}>
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}

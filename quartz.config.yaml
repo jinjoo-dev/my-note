@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: My Note
+  pageTitle: 진주의 열린 작업실
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
@@ -20,23 +20,23 @@ configuration:
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#b8b8b8"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#84a59d"
+        light: "#f8f4e9"
+        lightgray: "#e3e2d4"
+        gray: "#7a8577"
+        darkgray: "#37483c"
+        dark: "#243a2d"
+        secondary: "#285744"
+        tertiary: "#497358"
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#fff23688"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#646464"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
+        light: "#24372c"
+        lightgray: "#3f5142"
+        gray: "#a5b19e"
+        darkgray: "#d5decf"
+        dark: "#f0f0df"
+        secondary: "#c0d9ad"
+        tertiary: "#d5e6c5"
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#b3aa0288"
 plugins:
@@ -277,20 +277,26 @@ layout:
       gap: 0.5rem
   byPageType:
     "404":
+      template: studio
       positions:
         beforeBody: []
         left: []
         right: []
-    content: {}
+    content:
+      template: studio
     folder:
+      template: studio
       exclude:
         - reader-mode
       positions:
         right: []
     tag:
+      template: studio
       exclude:
         - reader-mode
       positions:
         right: []
-    canvas: {}
-    bases: {}
+    canvas:
+      template: studio
+    bases:
+      template: studio
