@@ -17,6 +17,22 @@ export interface StudioFolder {
   notes: StudioNote[]
 }
 
+interface OutlineEntry {
+  depth: number
+  text: string
+  slug: string
+}
+
+export function outlineSections(entries: OutlineEntry[]) {
+  const depth = Math.min(...entries.map((entry) => entry.depth))
+  const sections: { heading: OutlineEntry; children: OutlineEntry[] }[] = []
+  for (const entry of entries) {
+    if (entry.depth === depth || !sections.length) sections.push({ heading: entry, children: [] })
+    else sections.at(-1)!.children.push(entry)
+  }
+  return sections
+}
+
 function isHidden(value: unknown) {
   return value === true || value === "true"
 }

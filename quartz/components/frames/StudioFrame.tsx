@@ -1,6 +1,7 @@
 import { PageFrame, PageFrameProps } from "./types"
 import { FullSlug } from "../../util/path"
 import { StudioFolder, StudioNote, noteDate, noteHref, studioContent } from "../studio/data"
+import { StudioContext, StudioNavigation } from "../studio/StudioSidebar"
 
 const grip = (id: string, label: string) => (
   <button type="button" class="j-grip" data-drag={id} aria-label={label}>
@@ -324,15 +325,7 @@ function StudioHome(props: PageFrameProps) {
 }
 
 function StudioReading(props: PageFrameProps) {
-  const {
-    componentData: data,
-    pageBody: Content,
-    header,
-    beforeBody,
-    afterBody,
-    left,
-    right,
-  } = props
+  const { componentData: data, pageBody: Content, header, beforeBody, afterBody } = props
   const from = data.fileData.slug!
   const home = noteHref(from, "index" as FullSlug)
   const { notes } = studioContent(data.allFiles)
@@ -345,16 +338,7 @@ function StudioReading(props: PageFrameProps) {
     <div class="studio-reading">
       <StudioHeader from={from} />
       <div class="studio-reading-layout">
-        <aside class="studio-navigation" id="studio-navigation" aria-label="글 탐색">
-          <details class="studio-toolbox" open data-responsive-details>
-            <summary>노트 찾아보기</summary>
-            <div class="left sidebar">
-              {left.map((Component) => (
-                <Component {...data} />
-              ))}
-            </div>
-          </details>
-        </aside>
+        <StudioNavigation {...props} />
         <main id="studio-reading" class="center studio-paper">
           <div class="studio-paper-top">
             <a href={home} class="studio-return">
@@ -415,16 +399,7 @@ function StudioReading(props: PageFrameProps) {
             </a>
           </section>
         </main>
-        <aside class="studio-context" aria-label="목차와 연결된 글">
-          <details class="studio-toolbox" open data-responsive-details>
-            <summary>이 노트 살펴보기</summary>
-            <div class="right sidebar">
-              {right.map((Component) => (
-                <Component {...data} />
-              ))}
-            </div>
-          </details>
-        </aside>
+        <StudioContext {...props} />
       </div>
       <footer class="studio-reading-footer">
         <a href={home}>진주의 열린 작업실</a>

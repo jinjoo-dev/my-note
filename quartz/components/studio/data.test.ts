@@ -2,7 +2,7 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import { QuartzPluginData } from "../../plugins/vfile"
 import { FullSlug } from "../../util/path"
-import { noteDate, noteHref, studioContent } from "./data"
+import { noteDate, noteHref, outlineSections, studioContent } from "./data"
 
 const file = (slug: string, title: string, properties: Record<string, unknown> = {}) =>
   ({ slug, frontmatter: { title, ...properties } }) as QuartzPluginData
@@ -66,4 +66,35 @@ test("orders notes by real dates and formats them in Korea time", () => {
   )
   assert.equal(noteDate(recent.dates.modified), "2026. 10. 23.")
   assert.equal(noteDate(), "")
+})
+
+test("groups both normalized and HTML heading depths without losing nested headings", () => {
+  for (const base of [0, 2]) {
+    const entries = [
+      { depth: base, text: "첫 절", slug: "first" },
+      { depth: base + 1, text: "소항목", slug: "child" },
+      { depth: base + 2, text: "깊은 항목", slug: "nested" },
+      { depth: base, text: "다음 절", slug: "next" },
+    ]
+    const original = JSON.stringify(entries)
+    const sections = outlineSections(entries)
+    assert.deepEqual(
+      sections.map(({ heading }) => heading.slug),
+      ["first", "next"],
+    )
+    assert.deepEqual(
+      sections[0].children.map(({ slug }) => slug),
+      ["child", "nested"],
+    )
+    assert.equal(JSON.stringify(entries), original)
+  }
+  assert.deepEqual(outlineSections([]), [])
+  const unusual = [
+    { depth: 3, text: "먼저 나온 소제목", slug: "leading" },
+    { depth: 2, text: "큰 제목", slug: "main" },
+  ]
+  assert.deepEqual(
+    outlineSections(unusual).map(({ heading }) => heading.slug),
+    ["leading", "main"],
+  )
 })

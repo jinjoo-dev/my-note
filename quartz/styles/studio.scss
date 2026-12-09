@@ -1498,21 +1498,6 @@ body {
   .studio-context {
     min-width: 0;
   }
-  .studio-toolbox {
-    background: var(--studio-paper);
-    border-radius: 4px;
-    padding: 16px;
-  }
-  .studio-toolbox > summary {
-    font-size: 0.9375rem;
-    line-height: 1.7;
-    cursor: pointer;
-  }
-  .studio-toolbox[open] > summary {
-    margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--studio-line);
-  }
   .sidebar {
     display: flex;
     flex-direction: column;
@@ -1521,30 +1506,6 @@ body {
     height: auto;
     padding: 0;
     position: static;
-  }
-  .sidebar.left .page-title {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin: 0;
-  }
-  .sidebar .spacer {
-    display: none;
-  }
-  .sidebar.left .recent-notes h3 {
-    font-size: 1rem;
-  }
-  .sidebar .graph > .graph-outer {
-    height: 160px;
-  }
-  .sidebar ul {
-    padding-left: 0;
-  }
-  .sidebar .explorer-content {
-    max-height: none;
-  }
-  .studio-context .right {
-    display: flex;
-    flex-direction: column;
   }
   .studio-eyebrow {
     display: block;
@@ -1643,17 +1604,6 @@ body {
   }
 }
 
-@media (max-width: 1200px) {
-  .studio-reading .studio-reading-layout {
-    grid-template-columns: 200px minmax(0, 1fr);
-  }
-  .studio-reading .studio-context {
-    grid-column: 2;
-  }
-  .studio-reading .studio-paper {
-    padding: 24px 28px 34px;
-  }
-}
 @media (max-width: 1000px) {
   .studio-reading {
     padding: 0 24px;
@@ -1668,9 +1618,6 @@ body {
   }
   .studio-reading .studio-navigation {
     grid-row: 1;
-  }
-  .studio-reading .studio-toolbox {
-    padding: 14px 20px;
   }
   .studio-reading .sidebar.left {
     flex-direction: column;

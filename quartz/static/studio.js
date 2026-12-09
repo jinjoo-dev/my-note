@@ -57,13 +57,70 @@ function initializeStudio() {
     }
   }
   document.querySelectorAll("[data-responsive-details]").forEach((details) => {
-    details.open = !matchMedia("(max-width: 1000px)").matches
+    details.open = !matchMedia("(max-width: 1100px)").matches
   })
 
   const reading = document.querySelector(".studio-reading")
   if (reading) {
     const front = reading.querySelector("[data-paper-front]")
     const back = reading.querySelector("[data-paper-back]")
+    const outline = reading.querySelector("[data-studio-outline]")
+    const outlineBack = reading.querySelector("[data-outline-back]")
+    const sections = Array.from(reading.querySelectorAll("[data-outline-section]"))
+    const headings = Array.from(reading.querySelectorAll("[data-outline-link]"))
+      .map((link) => ({ link, heading: document.getElementById(link.dataset.outlineLink) }))
+      .filter(({ heading }) => heading)
+    let outlineFrame = 0
+    const markHeading = (link) => {
+      const section = link.closest("[data-outline-section]")
+      for (const { link: item } of headings) {
+        if (item === link) item.setAttribute("aria-current", "location")
+        else item.removeAttribute("aria-current")
+      }
+      for (const item of sections) {
+        item.dataset.active = String(item === section)
+      }
+      const position = reading.querySelector("[data-outline-position]")
+      if (position) {
+        position.textContent = `${String(sections.indexOf(section) + 1).padStart(2, "0")} / ${String(sections.length).padStart(2, "0")}`
+      }
+    }
+    const updateOutline = () => {
+      outlineFrame = 0
+      if (!headings.length || front?.hidden) return
+      let current = headings[0]
+      for (const item of headings) {
+        if (item.heading.getBoundingClientRect().top <= 140) current = item
+        else break
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = headings.at(-1)
+      }
+      markHeading(current.link)
+    }
+    const queueOutline = () => {
+      if (!outlineFrame) outlineFrame = requestAnimationFrame(updateOutline)
+    }
+    window.addEventListener("scroll", queueOutline, { passive: true, signal })
+    window.addEventListener("resize", queueOutline, { passive: true, signal })
+    signal.addEventListener("abort", () => cancelAnimationFrame(outlineFrame), { once: true })
+    outline?.addEventListener(
+      "click",
+      (event) => {
+        const link = event.target.closest("[data-outline-link]")
+        if (link) markHeading(link)
+      },
+      { signal },
+    )
+    reading.querySelector("[data-studio-connections]")?.addEventListener(
+      "toggle",
+      (event) => {
+        // Quartz redraws its graph after the closed disclosure gets a measurable width.
+        if (event.target.open) document.dispatchEvent(new CustomEvent("render"))
+      },
+      { signal },
+    )
+    queueOutline()
     reading.addEventListener(
       "click",
       (event) => {
@@ -72,9 +129,15 @@ function initializeStudio() {
         const isBack = button.dataset.paperSide === "back"
         front.hidden = isBack
         back.hidden = !isBack
-        reading.querySelectorAll("[data-paper-side]").forEach((item) => {
-          item.setAttribute("aria-pressed", String(item === button))
+        if (outline) outline.hidden = isBack
+        if (outlineBack) outlineBack.hidden = !isBack
+        reading.querySelectorAll(".studio-paper-tabs [data-paper-side]").forEach((item) => {
+          item.setAttribute(
+            "aria-pressed",
+            String(item.dataset.paperSide === button.dataset.paperSide),
+          )
         })
+        if (!isBack) queueOutline()
         animate(
           isBack ? back : front,
           [
